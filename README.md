@@ -4,8 +4,28 @@
 
 ## Предустановки
 
-* **Black and White** — Ilford HP5 Plus 400, Kodak Tri-X 400
-* **Color** — Fujifilm Pro 400H, Kodak Ektar 100, Kodak Portra 400
+Профили сгруппированы по типу (`Black and White`, `Color`) и номинальному ISO (с вариантами pull/push).
+
+### Black and White
+
+- **ISO 200** — Ilford HP5 400 pull, Kodak Tri-X 400 pull
+- **ISO 400** — Ilford HP5 400, Kodak Tri-X 400
+- **ISO 800** — Fuji Neopan 1600 pull, Ilford HP5 400 push, Kodak Tri-X 400 push
+- **ISO 1600** — Fuji Neopan 1600, Ilford Delta 3200 pull, Ilford HP5 400 push, Kodak TMAX 3200 pull, Kodak Tri-X 400 push
+- **ISO 3200** — Fuji Neopan 1600 push, Ilford Delta 3200, Kodak TMAX 3200
+
+### Color
+
+- **ISO 25** — Kodak Kodachrome 25
+- **ISO 64** — Kodak Kodachrome 64
+- **ISO 100** — Kodak Ektar 100
+- **ISO 160** — Kodak Portra 160
+- **ISO 200** — Fuji Pro 400H pull, Fuji Superia 200, Kodak Kodachrome 200, Kodak Portra 400 pull
+- **ISO 320** — Kodak Portra 160 push
+- **ISO 400** — Fuji Pro 400H, Kodak Portra 400, Kodak Portra 800 pull
+- **ISO 640** — Kodak Portra 160 push
+- **ISO 800** — Fuji Pro 400H push, Fuji Superia 1600 pull, Kodak Portra 400 push, Kodak Portra 800
+- **ISO 1600** — Fuji Pro 400H push, Fuji Superia 1600, Fuji Superia HG 1600, Kodak Portra 400 push, Kodak Portra 800 push
 
 ![all-film](./screenshots/kyoto_all-film.jpg)
 
