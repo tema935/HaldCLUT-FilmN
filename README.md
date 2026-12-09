@@ -2,30 +2,43 @@
 
 Коллекция профилей в формате Hald CLUT (Color Look-Up Table) для имитации цветопередачи различных пленочных стоков.
 
-## Предустановки
+## Структура
 
-Профили сгруппированы по типу (`Black and White`, `Color`) и номинальному ISO (с вариантами pull/push).
+Профили разложены по пути `<тип>/<производитель>/<ISO>/<название>.png`:
+
+- `Black and White/` — черно-белые;</br>
+- `Color/` — цветные;</br>
+- `Minolta/` — отдельная папка для Konica Minolta (не цвет и не Ч/Б).
+
+Варианты `push`/`pull` сохранены; в название добавлена ступень: `push +1`, `push +2`, `pull -1` (относительно номинального ISO стока).
+
+## Предустановки
 
 ### Black and White
 
-- **ISO 200** — Ilford HP5 400 pull, Kodak Tri-X 400 pull
-- **ISO 400** — Ilford HP5 400, Kodak Tri-X 400
-- **ISO 800** — Fuji Neopan 1600 pull, Ilford HP5 400 push, Kodak Tri-X 400 push
-- **ISO 1600** — Fuji Neopan 1600, Ilford Delta 3200 pull, Ilford HP5 400 push, Kodak TMAX 3200 pull, Kodak Tri-X 400 push
-- **ISO 3200** — Fuji Neopan 1600 push, Ilford Delta 3200, Kodak TMAX 3200
+- **Fuji** — Neopan 1600 (ISO 1600), Neopan 1600 (ISO 800, pull -1), Neopan 1600 (ISO 3200, push +1)
+- **Ilford** — HP5 400 (ISO 400), HP5 400 (ISO 200, pull -1), HP5 400 (ISO 800, push +1), HP5 400 (ISO 1600, push +2), Delta 3200 (ISO 3200), Delta 3200 (ISO 1600, pull -1)
+- **Kodak** — Tri-X 400 (ISO 400), Tri-X 400 (ISO 200, pull -1), Tri-X 400 (ISO 800, push +1), Tri-X 400 (ISO 1600, push +2), TMAX 3200 (ISO 3200), TMAX 3200 (ISO 1600, pull -1)
 
 ### Color
 
-- **ISO 25** — Kodak Kodachrome 25
-- **ISO 64** — Kodak Kodachrome 64
-- **ISO 100** — Kodak Ektar 100
-- **ISO 160** — Kodak Portra 160
-- **ISO 200** — Fuji Pro 400H pull, Fuji Superia 200, Kodak Kodachrome 200, Kodak Portra 400 pull
-- **ISO 320** — Kodak Portra 160 push
-- **ISO 400** — Fuji Pro 400H, Kodak Portra 400, Kodak Portra 800 pull
-- **ISO 640** — Kodak Portra 160 push
-- **ISO 800** — Fuji Pro 400H push, Fuji Superia 1600 pull, Kodak Portra 400 push, Kodak Portra 800
-- **ISO 1600** — Fuji Pro 400H push, Fuji Superia 1600, Fuji Superia HG 1600, Kodak Portra 400 push, Kodak Portra 800 push
+- **Fuji** — Superia 200 (ISO 200), Pro 400H (ISO 400), Pro 400H (ISO 200, pull -1), Pro 400H (ISO 800, push +1), Pro 400H (ISO 1600, push +2), Superia 1600 (ISO 1600), Superia 1600 (ISO 800, pull -1), Superia HG 1600 (ISO 1600)
+- **Kodak** — Kodachrome 25 (ISO 25), Kodachrome 64 (ISO 64), Kodachrome 200 (ISO 200), Ektar 100 (ISO 100), Ektachrome E100 GX (ISO 100), Portra 160 (ISO 160), Portra 160 (ISO 320, push +1), Portra 160 (ISO 640, push +2), Portra 400 (ISO 400), Portra 400 (ISO 200, pull -1), Portra 400 (ISO 800, push +1), Portra 400 (ISO 1600, push +2), Portra 800 (ISO 800), Portra 800 (ISO 400, pull -1), Portra 800 (ISO 1600, push +1), ColorPlus 200 (ISO 200), Gold 200 (ISO 200), Ultramax 400 (ISO 400)
+
+### Minolta
+
+- **Konica Minolta** — Centuria 200 (ISO 200) — самодельный профиль по описанию характеристик плёнки (естественные цвета, умеренный контраст, холодные тени, глубокие красные). Не официальный LUT.
+
+## Проверка каноничности
+
+Краткая проверка того, насколько профили ведут себя как реальные плёнки:
+
+- **Технически:** все 42 файла — валидные HaldCLUT PNG уровня 12 (1728×1728), кроме Ektar 100 — уровень 16 (4096×4096); дублей по содержимому нет.
+- **Ч/Б:** на выходе строго нейтральный серый (R=G=B) — как и положено монохромным эмульсиям.
+- **Push/pull:** у вариантов `push` середины тона темнее и контрастнее, у `pull` — тени приподняты. Направление совпадает с реальной практикой проявки.
+- **Нюансы:** профили из коллекции RawTherapee Film Simulation (Pat David и др.) и t3mujinpack сделаны «на глаз» по внешнему виду, а не измерены с реальных кадров. HaldCLUT задаёт только глобальную цветовую/тоновую кривую — в нём нет зерна, ореолов и зависимости отклика от экспозиции.
+- **Отклонения от реальных стоков:** Kodachrome 25/64/200 и Ektar 100 в наборе заметно *снижают* насыщенность (≈0.8×), хотя в реальности это яркие стоки; Superia HG 1600 тоже десатурирован (≈0.7×). У Portra разброс 0.85–1.17×. Воспринимайте их как «в духе плёнки», а не как точное совпадение.
+- **Konica Minolta Centuria 200** — авторская интерпретация по описанию стока, не эталонный профиль.
 
 ![all-film](./screenshots/kyoto_all-film.jpg)
 
