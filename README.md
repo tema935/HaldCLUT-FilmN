@@ -23,7 +23,7 @@
 ### Color
 
 - **Fuji** — Superia 200 (ISO 200), Pro 400H (ISO 400), Pro 400H (ISO 200, pull -1), Pro 400H (ISO 800, push +1), Pro 400H (ISO 1600, push +2), Superia 1600 (ISO 1600), Superia 1600 (ISO 800, pull -1), Superia HG 1600 (ISO 1600)
-- **Kodak** — Kodachrome 25 (ISO 25), Kodachrome 64 (ISO 64), Kodachrome 200 (ISO 200), Ektar 100 (ISO 100), Ektachrome E100 GX (ISO 100), Portra 160 (ISO 160), Portra 160 (ISO 320, push +1), Portra 160 (ISO 640, push +2), Portra 400 (ISO 400), Portra 400 (ISO 200, pull -1), Portra 400 (ISO 800, push +1), Portra 400 (ISO 1600, push +2), Portra 800 (ISO 800), Portra 800 (ISO 400, pull -1), Portra 800 (ISO 1600, push +1), ColorPlus 200 (ISO 200), Gold 200 (ISO 200), Ultramax 400 (ISO 400)
+- **Kodak** — Kodachrome 25 (ISO 25), Kodachrome 64 (ISO 64), Kodachrome 200 (ISO 200), Ektar 100 (ISO 100), Ektachrome E100 GX (ISO 100), Portra 160 (ISO 160), Portra 160 (ISO 320, push +1), Portra 160 (ISO 640, push +2), Portra 400 (ISO 400), Portra 400 (ISO 200, pull -1), Portra 400 (ISO 800, push +1), Portra 400 (ISO 1600, push +2), Portra 800 (ISO 800), Portra 800 (ISO 400, pull -1), Portra 800 (ISO 1600, push +1), ColorPlus 200 (ISO 200), ColorPlus 200 (ISO 100, pull -1), ColorPlus 200 (ISO 400, push +1), ColorPlus 200 (ISO 800, push +2), Gold 200 (ISO 200), Gold 200 (ISO 100, pull -1), Gold 200 (ISO 400, push +1), Gold 200 (ISO 800, push +2), Ultramax 400 (ISO 400)
 
 ### Minolta
 
@@ -36,6 +36,7 @@
 - **Технически:** все 42 файла — валидные HaldCLUT PNG уровня 12 (1728×1728), кроме Ektar 100 — уровень 16 (4096×4096); дублей по содержимому нет.
 - **Ч/Б:** на выходе строго нейтральный серый (R=G=B) — как и положено монохромным эмульсиям.
 - **Push/pull:** у вариантов `push` середины тона темнее и контрастнее, у `pull` — тени приподняты. Направление совпадает с реальной практикой проявки.
+- **Push/pull для Gold 200 и ColorPlus 200** выведены тональным преобразованием из базовых CLUT’ов (в открытых наборах готовых вариантов нет): `push` уплотняет тени и середины, `pull` поднимает тени и снижает насыщенность. Это авторские варианты «в духе» проявки, а не профили, снятые с реальных кадров.
 - **Нюансы:** профили из коллекции RawTherapee Film Simulation (Pat David и др.) и t3mujinpack сделаны «на глаз» по внешнему виду, а не измерены с реальных кадров. HaldCLUT задаёт только глобальную цветовую/тоновую кривую — в нём нет зерна, ореолов и зависимости отклика от экспозиции.
 - **Отклонения от реальных стоков:** Kodachrome 25/64/200 и Ektar 100 в наборе заметно *снижают* насыщенность (≈0.8×), хотя в реальности это яркие стоки; Superia HG 1600 тоже десатурирован (≈0.7×). У Portra разброс 0.85–1.17×. Воспринимайте их как «в духе плёнки», а не как точное совпадение.
 - **Konica Minolta Centuria 200** — авторская интерпретация по описанию стока, не эталонный профиль.
