@@ -65,7 +65,7 @@ English version: [README.en.md](./README.en.md)
 
 ![all-film](./screenshots/kyoto_all-film.jpg)
 
-<a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+<a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png" /></a><br />This work is licensed under a <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>. Источники и лицензии upstream-профилей: [ATTRIBUTION.md](./ATTRIBUTION.md).
 
 *Товарные названия, которые могут встречаться в именах файлов HaldCLUT, приведены только в информационных целях. Они служат лишь для информирования пользователя, какой пленочный сток данное изображение HaldCLUT призвано воспроизвести. Иной способ передать эту информацию, кроме как использовать товарное название, отсутствует, и мы считаем это честным использованием. Ни издатель, ни авторы не связаны с компаниями-владельцами товарных знаков и ими не одобрены.*
 

@@ -65,7 +65,7 @@ These four profiles were generated from scratch from a level-16 identity — no 
 
 ![all-film](./screenshots/kyoto_all-film.jpg)
 
-<a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+<a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png" /></a><br />This work is licensed under a <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>. Upstream sources and licenses: [ATTRIBUTION.md](./ATTRIBUTION.md).
 
 *Trademarked names that may appear in the filenames of HaldCLUT images are for informational purposes only. They serve only to inform the user which film stock a given HaldCLUT image is designed to approximate. There is no other way to convey this information except by using the trademarked name, and we consider this fair use. Neither the publisher nor the authors are affiliated with or endorsed by the companies that own the trademarks.*
 
