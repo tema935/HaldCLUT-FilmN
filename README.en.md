@@ -47,7 +47,7 @@ The source HaldCLUTs lifted midtones by roughly 0.4 EV (input 128 became output 
 
 A HaldCLUT only encodes a global color/tonal curve: it contains no grain, halation, or exposure-dependent response. Treat the profiles as "film-like" rather than an exact match to a real stock.
 
-The B&W profiles output strictly neutral gray (R=G=B); push variants are darker and more contrasty than the base ones, pull variants lift the shadows.
+All 25 profiles were calibrated on a 16-image test set: the midtone exposure shift is minimized while each emulsion's contrast and character are preserved. The B&W profiles output strictly neutral gray (R=G=B); push variants stay more contrasty than the base ones, pull variants are softer.
 
 ![all-film](./screenshots/kyoto_all-film.jpg)
 
