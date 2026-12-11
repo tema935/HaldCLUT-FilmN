@@ -22,7 +22,7 @@ This file documents the origin of the HaldCLUT assets in this repository and the
 ### Profiles authored in this repository
 
 - The generated push/pull variants for Neopan Acros 100 are tonal transforms of the base profile.
-- The exposure normalization of the six color profiles (Portra 400 and its push +1 variant, Portra 160, Gold 200, Pro 400H, Ektar 100) and the earlier chroma/shadow correction of Ektar 100 are tonal/color transforms of the base profiles listed above. The normalization is built into the CLUTs so that neutral gray 128 maps to ~128, preserving each stock's color response.
+- The exposure normalization of the six color profiles (Portra 400 and its push +1 variant, Portra 160, Gold 200, Pro 400H, Ektar 100) and the earlier chroma/shadow correction of Ektar 100 are tonal/color transforms of the base profiles listed above. The normalization is built into the CLUTs so that neutral gray 128 maps to ~128, preserving each stock's color response. The color CLUTs were rebuilt at level 16 with a soft highlight rolloff and gamut compression to prevent channel clipping.
 - License of these contributions: **CC BY-SA 4.0**.
 
 ## Derived-work statement

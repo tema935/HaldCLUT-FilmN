@@ -8,7 +8,7 @@ A collection of Hald CLUT (Color Look-Up Table) profiles that emulate the color 
 
 Profiles are organized as `<type>/<manufacturer>/<ISO>/<direction>/<name>.png`.
 
-25 files in total: 19 black & white (level 12, 1728×1728) and 6 color (five at level 12 and Ektar 100 at level 16, 4096×4096).
+25 files in total: 19 black & white (level 12, 1728×1728) and 6 color (level 16, 4096×4096).
 
 Direction folders are in English: `Portrait`, `Landscape`, `Universal`. Push/pull variants of the same stock stay together in that stock's direction folder. Black & white films, being mostly universal, are all placed in `Universal`.
 
@@ -43,7 +43,7 @@ The source HaldCLUTs lifted midtones by roughly 0.4 EV (input 128 became output 
 - neutral gray 128 in gives about 128 out;
 - the color character of each stock is preserved — Portra's warm skin tones, Pro 400H's cool shadows, Ektar's saturation, Gold 200's golden balance;
 - a very gentle contrast boost (+6% around mid gray), without crushed shadows;
-- saturated colors do not clip: the correction is baked into the CLUT itself, without scaling output channels.
+- saturated colors do not clip: the curve includes a soft highlight rolloff and saturation compression, without scaling output channels.
 
 A HaldCLUT only encodes a global color/tonal curve: it contains no grain, halation, or exposure-dependent response. Treat the profiles as "film-like" rather than an exact match to a real stock.
 
