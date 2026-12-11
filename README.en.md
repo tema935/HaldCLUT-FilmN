@@ -43,7 +43,7 @@ The source HaldCLUTs lifted midtones by roughly 0.4 EV (input 128 became output 
 - neutral gray 128 in gives about 128 out;
 - the color character of each stock is preserved — Portra's warm skin tones, Pro 400H's cool shadows, Ektar's saturation, Gold 200's golden balance;
 - a very gentle contrast boost (+6% around mid gray), without crushed shadows;
-- saturated colors do not clip: the correction was done by resampling along the input axis rather than scaling output channels.
+- saturated colors do not clip: the correction is a uniform exposure shift — all three channels are scaled equally, so each stock's color response stays intact.
 
 A HaldCLUT only encodes a global color/tonal curve: it contains no grain, halation, or exposure-dependent response. Treat the profiles as "film-like" rather than an exact match to a real stock.
 
