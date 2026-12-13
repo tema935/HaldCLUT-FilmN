@@ -1,6 +1,6 @@
 # Color CLUT generator
 
-`gen_clut.c` rebuilds the six color HaldCLUTs (level 16, 4096×4096) from a
+`gen_clut.c` rebuilds the four color HaldCLUTs (level 16, 4096×4096) from a
 single universal model. It writes a PPM to stdout; convert it to an optimized
 PNG with ImageMagick:
 
@@ -10,8 +10,8 @@ gcc -O2 -o gen_clut gen_clut.c -lm
 magick -depth 8 ektar.ppm -define png:compression-level=9 "Kodak Ektar 100.png"
 ```
 
-Stock names: `Portra160`, `Portra400`, `Portra400p1`, `Gold200`, `Ektar100`,
-`Pro400H`.
+Stock names: `Portra400`, `Gold200`, `Ektar100`, `Pro400H`.
+`Portra160` and `Portra400p1` were dropped as near-duplicates of Portra 400.
 
 ## Model
 
@@ -31,9 +31,7 @@ For each 8-bit input RGB triple:
 
 | Stock | k | sat | comp | dR | dG | dB | warm | gfac |
 |---|---|---|---|---|---|---|---|---|
-| Portra 160 | 0.20 | 0.98 | 0.16 | +0.035 | −0.005 | −0.025 | 2.0 | 0.0 |
 | Portra 400 | 0.28 | 1.02 | 0.18 | +0.045 | 0.000 | −0.035 | 3.0 | 0.0 |
-| Portra 400 push +1 | 0.42 | 1.08 | 0.20 | +0.045 | +0.005 | −0.030 | 2.0 | 0.0 |
 | Gold 200 | 0.34 | 1.06 | 0.22 | +0.060 | +0.010 | −0.065 | 5.0 | 0.0 |
 | Ektar 100 | 0.52 | 1.16 | 0.18 | +0.030 | 0.000 | +0.020 | 1.0 | 0.0 |
 | Fuji Pro 400H | 0.24 | 0.98 | 0.20 | −0.020 | +0.020 | +0.030 | 2.5 | 0.5 |

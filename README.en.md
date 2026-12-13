@@ -8,14 +8,14 @@ A collection of Hald CLUT (Color Look-Up Table) profiles that emulate the color 
 
 Profiles are organized as `<type>/<manufacturer>/<ISO>/<direction>/<name>.png`.
 
-25 files in total: 19 black & white (level 12, 1728×1728) and 6 color (level 16, 4096×4096).
+23 files in total: 19 black & white (level 12, 1728×1728) and 4 color (level 16, 4096×4096).
 
 Direction folders are in English: `Portrait`, `Landscape`, `Universal`. Push/pull variants of the same stock stay together in that stock's direction folder. Black & white films, being mostly universal, are all placed in `Universal`.
 
 - `Black and White/` — monochrome profiles;
 - `Color/` — color profiles.
 
-The one remaining `push +1` variant is marked with the stop count in its name (relative to the stock's box ISO).
+There are no color push/pull variants left: they were nearly indistinguishable from the base profiles and were dropped. The black & white push/pull variants are unchanged.
 
 ## Presets
 
@@ -28,22 +28,24 @@ The one remaining `push +1` variant is marked with the stop count in its name (r
 ### Color
 
 - **Fuji** — Pro 400H (ISO 400)
-- **Kodak** — Portra 400 (ISO 400), Portra 400 (ISO 800, push +1), Portra 160 (ISO 160), Gold 200 (ISO 200), Ektar 100 (ISO 100)
+- **Kodak** — Portra 400 (ISO 400), Gold 200 (ISO 200), Ektar 100 (ISO 100)
 
 ## Directions
 
-- **Portrait** — Portra 160, Portra 400 (both variants), Fuji Pro 400H.
+- **Portrait** — Portra 400, Fuji Pro 400H.
 - **Landscape** — Kodak Ektar 100.
 - **Universal** — Kodak Gold 200 and all black & white films.
 
 ## About the color profiles
 
-All six color CLUTs were rebuilt from scratch with a single, universal model:
+All four color CLUTs were rebuilt from scratch with a single, universal model:
 
 - neutral gray stays neutral: 0 → 0, 128 → 128, 255 → 255, with no exposure correction and no cast in shadows or highlights;
-- a gentle S-curve for contrast (no crushed shadows, natural highlight rolloff), from 0.20 for Portra 160 to 0.52 for Ektar 100;
+- a gentle S-curve for contrast (no crushed shadows, natural highlight rolloff), from 0.24 for Pro 400H to 0.52 for Ektar 100;
 - near-natural saturation: pure colors no longer turn neon (Ektar) or wash out to lavender/turquoise (Portra, Gold 200);
-- film-family character comes from a channel-gain matrix with unit row sums plus a very small tonal tint (±1–3 levels, zero at black/mid gray/white): Kodak = warm skin and golden highlights, Fuji = cool greenish shadows, Ektar = high contrast and saturation, Portra 400 push +1 = denser than the base stock.
+- film-family character comes from a channel-gain matrix with unit row sums plus a very small tonal tint (±1–3 levels, zero at black/mid gray/white): Kodak = warm skin and golden highlights, Fuji = cool greenish shadows, Ektar = high contrast and saturation.
+
+Portra 160 and Portra 400 push +1 were removed: measured against Portra 400 they differed by only ~3 and ~4.5 levels on average, i.e. they looked almost identical, and the race for universality left too little individuality. The four remaining profiles have distinct characters.
 
 A HaldCLUT only encodes a global color/tonal curve: it contains no grain, halation, or exposure-dependent response. Treat the profiles as "film-like" rather than an exact match to a real stock.
 

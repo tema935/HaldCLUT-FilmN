@@ -22,7 +22,7 @@ This file documents the origin of the HaldCLUT assets in this repository and the
 ### Profiles authored in this repository
 
 - The generated push/pull variants for Neopan Acros 100 are tonal transforms of the base profile.
-- The six color profiles (Portra 400 and its push +1 variant, Portra 160, Gold 200, Pro 400H, Ektar 100) are now generated from scratch by `tools/gen_clut.c` at level 16: a row-sum-preserving channel-gain matrix, a gentle S-curve on luminance, soft chroma compression and a tiny tonal tint. Neutral gray maps to itself (0 → 0, 128 → 128, 255 → 255), with no cast or clipping in extremes. Earlier versions were tonal/color transforms of the upstream CLUTs listed above.
+- The four color profiles (Portra 400, Gold 200, Pro 400H, Ektar 100) are now generated from scratch by `tools/gen_clut.c` at level 16: a row-sum-preserving channel-gain matrix, a gentle S-curve on luminance, soft chroma compression and a tiny tonal tint. Neutral gray maps to itself (0 → 0, 128 → 128, 255 → 255), with no cast or clipping in extremes. Earlier versions were tonal/color transforms of the upstream CLUTs listed above. Portra 160 and Portra 400 push +1 were dropped as near-duplicates of Portra 400.
 - License of these contributions: **CC BY-SA 4.0**.
 
 ## Derived-work statement
