@@ -9,20 +9,20 @@ This file documents the origin of the HaldCLUT assets in this repository and the
 - License: **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**
 - Authors: Pat David, Pavlov Dmitry, Michael Ezra
 - Upstream: <https://www.rawpedia.org/film_simulation> (archive: <https://rawpedia.rawtherapee.com/Film_Simulation>), mirror used: <https://github.com/cedeber/hald-clut/tree/master/HaldCLUT/Film%20Simulation>
-- Assets used: black & white profiles (Ilford, Kodak, Fuji Neopan 1600 and Neopan Acros 100), Portra 160/400 and Ektar 100.
+- Assets used: black & white profiles (Ilford, Kodak, Fuji Neopan 1600 and Neopan Acros 100). Portra 160/400 and Ektar 100 were used as the basis for earlier color versions; the current color CLUTs are generated from scratch (see below).
 - Changes: files renamed, reorganized into `type/manufacturer/ISO/direction` folders; push/pull stop counts added to filenames; tonal/color corrections applied (see below); tonal push/pull variants derived from base profiles.
 
 ### t3mujinpack
 
 - License: **MIT**, Copyright (c) 2017 João Almeida
 - Upstream: <https://github.com/t3mujinpack/t3mujinpack>
-- Assets used: base CLUT for Kodak Gold 200.
+- Assets used: base CLUT for earlier versions of Kodak Gold 200; the current color CLUT is generated from scratch.
 - Changes: renamed and reorganized; exposure normalized by resampling along the input axis (see below).
 
 ### Profiles authored in this repository
 
 - The generated push/pull variants for Neopan Acros 100 are tonal transforms of the base profile.
-- The exposure normalization of the six color profiles (Portra 400 and its push +1 variant, Portra 160, Gold 200, Pro 400H, Ektar 100) and the earlier chroma/shadow correction of Ektar 100 are tonal/color transforms of the base profiles listed above. The normalization is built into the CLUTs so that neutral gray 128 maps to ~128, preserving each stock's color response. The color CLUTs were rebuilt at level 16 with a soft highlight rolloff and gamut compression to prevent channel clipping.
+- The six color profiles (Portra 400 and its push +1 variant, Portra 160, Gold 200, Pro 400H, Ektar 100) are now generated from scratch by `tools/gen_clut.c` at level 16: a row-sum-preserving channel-gain matrix, a gentle S-curve on luminance, soft chroma compression and a tiny tonal tint. Neutral gray maps to itself (0 → 0, 128 → 128, 255 → 255), with no cast or clipping in extremes. Earlier versions were tonal/color transforms of the upstream CLUTs listed above.
 - License of these contributions: **CC BY-SA 4.0**.
 
 ## Derived-work statement

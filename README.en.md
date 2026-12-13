@@ -38,16 +38,16 @@ The one remaining `push +1` variant is marked with the stop count in its name (r
 
 ## About the color profiles
 
-The source HaldCLUTs lifted midtones by roughly 0.4 EV (input 128 became output 156–158), which forced an exposure correction that shifted the colors. In the six remaining color profiles this correction is baked into the CLUT itself:
+All six color CLUTs were rebuilt from scratch with a single, universal model:
 
-- neutral gray 128 in gives about 128 out;
-- the color character of each stock is preserved — Portra's warm skin tones, Pro 400H's cool shadows, Ektar's saturation, Gold 200's golden balance;
-- a very gentle contrast boost (+6% around mid gray), without crushed shadows;
-- saturated colors do not clip: the curve includes a soft highlight rolloff and saturation compression, without scaling output channels.
+- neutral gray stays neutral: 0 → 0, 128 → 128, 255 → 255, with no exposure correction and no cast in shadows or highlights;
+- a gentle S-curve for contrast (no crushed shadows, natural highlight rolloff), from 0.20 for Portra 160 to 0.52 for Ektar 100;
+- near-natural saturation: pure colors no longer turn neon (Ektar) or wash out to lavender/turquoise (Portra, Gold 200);
+- film-family character comes from a channel-gain matrix with unit row sums plus a very small tonal tint (±1–3 levels, zero at black/mid gray/white): Kodak = warm skin and golden highlights, Fuji = cool greenish shadows, Ektar = high contrast and saturation, Portra 400 push +1 = denser than the base stock.
 
 A HaldCLUT only encodes a global color/tonal curve: it contains no grain, halation, or exposure-dependent response. Treat the profiles as "film-like" rather than an exact match to a real stock.
 
-All 25 profiles were calibrated on a 16-image test set: the midtone exposure shift is minimized while each emulsion's contrast and character are preserved. The B&W profiles output strictly neutral gray (R=G=B); push variants stay more contrasty than the base ones, pull variants are softer.
+The color profiles were validated on the 16-image RAW test set using `rawtherapee-cli`: the cast on neutral areas and the over-saturation are gone. The B&W profiles were left untouched: they output strictly neutral gray (R=G=B); push variants stay more contrasty than the base ones, pull variants are softer. The color CLUT generator is in `tools/gen_clut.c`.
 
 ![all-film](./screenshots/kyoto_all-film.jpg)
 
