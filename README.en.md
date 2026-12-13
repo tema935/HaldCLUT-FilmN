@@ -40,10 +40,10 @@ There are no color push/pull variants left: they were nearly indistinguishable f
 
 All four color CLUTs were rebuilt from scratch with a single, universal model:
 
-- neutral gray stays neutral: 0 → 0, 128 → 128, 255 → 255, with no exposure correction and no cast in shadows or highlights;
+- no exposure correction is needed: black 0 and white 255 stay clean in every profile; Portra 400 and Ektar 100 keep mid gray strictly neutral (128 → 128), while Gold 200 and Pro 400H apply an intentional warm/cool bias in the midtones — that is their character;
 - a gentle S-curve for contrast (no crushed shadows, natural highlight rolloff), from 0.24 for Pro 400H to 0.52 for Ektar 100;
 - near-natural saturation: pure colors no longer turn neon (Ektar) or wash out to lavender/turquoise (Portra, Gold 200);
-- film-family character comes from a channel-gain matrix with unit row sums plus a very small tonal tint (±1–3 levels, zero at black/mid gray/white): Kodak = warm skin and golden highlights, Fuji = cool greenish shadows, Ektar = high contrast and saturation.
+- film-family character comes from a channel-gain matrix with unit row sums plus a tonal tint: **Gold 200 now really gilds** — a warm midtone bias (~+7/−7 levels) and stronger warm channel gains; **Pro 400H** is cool with a greenish cast in midtones and shadows; Portra 400 stays neutral with warm skin; Ektar = high contrast and saturation. The tint always vanishes at pure black and white.
 
 Portra 160 and Portra 400 push +1 were removed: measured against Portra 400 they differed by only ~3 and ~4.5 levels on average, i.e. they looked almost identical, and the race for universality left too little individuality. The four remaining profiles have distinct characters.
 

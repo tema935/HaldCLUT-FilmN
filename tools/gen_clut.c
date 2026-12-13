@@ -22,14 +22,15 @@ typedef struct {
     double d[3];   /* per-channel gain (row-sum-preserving matrix)   */
     double warm;   /* 8-bit warm-highlight / cool-shadow tint       */
     double gfac;   /* green share of the tint (Fuji = green-cyan)    */
+    double mid;    /* 8-bit warm bias in midtones (plateau, 0 at extremes) */
 } Stock;
 
 static const Stock stocks[] = {
-    /* name              k     sat   comp    dR      dG      dB      warm gfac */
-    { "Portra400",      0.28, 1.02, 0.18, { 0.045,  0.000, -0.035 }, 3.0, 0.0 },
-    { "Gold200",        0.34, 1.06, 0.22, { 0.060,  0.010, -0.065 }, 5.0, 0.0 },
-    { "Ektar100",       0.52, 1.16, 0.18, { 0.030,  0.000,  0.020 }, 1.0, 0.0 },
-    { "Pro400H",        0.24, 0.98, 0.20, { -0.020, 0.020,  0.030 }, 2.5, 0.5 },
+    /* name              k     sat   comp    dR      dG      dB      warm gfac  mid */
+    { "Portra400",      0.28, 1.02, 0.18, { 0.045,  0.000, -0.035 }, 2.0, 0.0,  1.0 },
+    { "Gold200",        0.36, 1.10, 0.24, { 0.130,  0.020, -0.130 }, 4.0, 0.0,  7.0 },
+    { "Ektar100",       0.52, 1.16, 0.18, { 0.030,  0.000,  0.020 }, 1.0, 0.0,  0.0 },
+    { "Pro400H",        0.24, 0.98, 0.20, { -0.020, 0.020,  0.030 }, 3.0, 0.6, -2.0 },
 };
 
 #define N 16
@@ -84,12 +85,18 @@ int main(int argc, char **argv)
             double cnorm = sqrt(cr*cr + cg*cg + cb*cb);
             double seff = s->sat / (1.0 + s->comp * cnorm);
 
-            /* Subtle film tint: zero at black, mid grey and white; warm
-               highlights, cool shadows. Peaks at a few 8-bit levels.     */
+            /* Two tints, both vanishing at true black and white:
+               - "warm": warm highlights / cool shadows, zero at mid grey
+               - "mid" : warm (or cool) bias across the midtones plateau   */
             double w = 6.0 * yt * (1.0 - yt) * (2.0*yt - 1.0);
-            double tint[3] = { s->warm * w,
-                               s->warm * w * s->gfac,
-                              -s->warm * w };
+            double wm_a = (yt - 0.05) / 0.2;
+            double wm_b = (0.95 - yt) / 0.2;
+            if (wm_a < 0.0) wm_a = 0.0; else if (wm_a > 1.0) wm_a = 1.0;
+            if (wm_b < 0.0) wm_b = 0.0; else if (wm_b > 1.0) wm_b = 1.0;
+            double wm = wm_a * wm_b;
+            double tint[3] = { s->warm*w + s->mid*wm,
+                              (s->warm*w + s->mid*wm) * s->gfac,
+                             -(s->warm*w + s->mid*wm) };
 
             double out[3];
             for (int ch = 0; ch < 3; ch++) {
